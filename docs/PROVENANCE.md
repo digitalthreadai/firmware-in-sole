@@ -3,7 +3,7 @@
 This firmware for SW-00002 Smart Sole Firmware was written by the Kepler copilot from the item's
 requirements and the board's pin assignments, and committed after an engineer approved it.
 
-Smart Sole firmware for the nRF52840: samples the eight capacitive zones through two PCAP04 read-out chips (200 Hz in a session, 25 Hz in wear) and the LSM6DSV32X (480 Hz accel + gyro in a session, accel-only low power in wear), applies per-zone calibration with temperature compensation stored in two CRC-checked flash slots, and computes steps, cadence, ground contact time, foot strike, heel/midfoot/forefoot pressure balance, medial-lateral balance, stride length and speed (ZUPT with drift correction) plus coaching events on the sole. Payloads for the INT-00001 Bluetooth service are built from the generated contract header; battery state of charge, low-battery alert, charge state, ship mode, 24 h offline metric storage, shared L/R clock, pairing window, link-encryption gate and an A/B firmware-update state machine with rollback are portable logic. Everything except the register-level HAL is host unit-tested against synthetic traces; the radio stack itself is not in this bare-metal scaffold and needs the vendor SDK and hardware.
+Fix for the CI failure on commit 8d60ef6: the INT-00001 payload builder (src/payload.c) and its unit tests (test/test_payload.c) now use exactly the type, field and function names the generated include/data_contract.h declares (dc_live_view_t, dc_step_metrics_t, dc_device_state_t, dc_coaching_event_t, dc_battery_level_t, dc_session_control_t with snake_case fields and dc_<key>_encode / _decode). No logic, scaling or test value changed; every other file is carried over unchanged.
 
 ## What CI proves
 
